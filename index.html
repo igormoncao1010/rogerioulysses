@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rogério Ulysses 2026 - Deputado Distrital por Brasília</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="icone.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            overflow-x: hidden;
+            background: #f0f4f8;
+            color: #1a2a3a;
+            font-weight: 400;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-content {
+            flex: 1;
+        }
+
+        /* Cores */
+        :root {
+            --primary: #1a5f8a;
+            --primary-dark: #0e3d5c;
+            --primary-gradient: linear-gradient(135deg, #1a5f8a, #2c7cb0);
+            --accent-gold: #D4AF37;
+            --accent-green: #6CCB20;
+            --bg-light: #f5f7fc;
+            --card-bg: #ffffff;
+            --text-dark: #1e2c3a;
+            --text-muted: #4a627a;
+        }
+
+        /* Menu Styles - Escuro como solicitado */
+        .menu {
+            background: rgba(5, 28, 51, 0.96);
+            padding: 16px 32px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(108, 203, 32, 0.3);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .menu-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            height: 40px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 20px;
+            color: white;
+        }
+
+        .logo-image {
+            height: 40px;
+            width: auto;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-image img {
+            height: 100%;
+            width: auto;
+            filter: brightness(1.1) drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+            transition: all 0.3s ease;
+        }
+
+        .menu-buttons {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .music-button {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(108, 203, 32, 0.4);
+            color: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .music-button:hover {
+            background: rgba(108, 203, 32, 0.2);
+            border-color: #6CCB20;
+            color: #6CCB20;
+        }
+
+        .music-button.playing {
+            background: rgba(108, 203, 32, 0.25);
+            border-color: #6CCB20;
+            color: #6CCB20;
+        }
+
+        .pulse-button {
+            background: linear-gradient(135deg, #1a5f8a, #2c7cb0);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .pulse-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Popup Doação */
+        .donation-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(8px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .donation-overlay.active {
+            opacity: 1;
+            display: flex;
+        }
+
+        .donation-popup {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            width: 90%;
+            max-width: 500px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            transform: translateY(30px) scale(0.95);
+            transition: transform 0.4s ease;
+        }
+
+        .donation-overlay.active .donation-popup {
+            transform: translateY(0) scale(1);
+        }
+
+        .popup-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .popup-header h2 {
+            color: #1a5f8a;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .popup-header p {
+            color: #4a627a;
+        }
+
+        .qr-code-container {
+            background: #f8f9fc;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 25px;
+            border: 1px solid #e0e6ed;
+        }
+
+        .qr-code-placeholder {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #1a5f8a, #2c7cb0);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .qr-code-placeholder span {
+            color: white;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .pix-key-container {
+            background: #f8f9fc;
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 25px;
+            border: 1px solid #e0e6ed;
+        }
+
+        .pix-key-label {
+            color: #D4AF37;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .pix-key {
+            display: flex;
+            gap: 12px;
+        }
+
+        .pix-key-value {
+            flex: 1;
+            background: white;
+            padding: 12px 16px;
+            border-radius: 12px;
+            color: #1a5f8a;
+            font-family: monospace;
+            font-weight: 500;
+            border: 1px solid #e0e6ed;
+        }
+
+        .copy-button {
+            background: rgba(108, 203, 32, 0.12);
+            border: 1px solid #6CCB20;
+            color: #6CCB20;
+            padding: 10px 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .copy-button.copied {
+            background: #6CCB20;
+            color: white;
+        }
+
+        .popup-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .close-button {
+            flex: 1;
+            background: #f0f2f5;
+            border: none;
+            color: #4a627a;
+            padding: 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .thank-you-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 380px;
+            width: 90%;
+            text-align: center;
+            border: 1px solid #6CCB20;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            z-index: 2001;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.4s ease;
+        }
+
+        .thank-you-message.active {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+            pointer-events: all;
+        }
+
+        .thank-you-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .thank-you-message h3 {
+            color: #1a5f8a;
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .thank-you-close {
+            background: linear-gradient(135deg, #1a5f8a, #2c7cb0);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: 600;
+        }
+
+        /* Hero Section - SEM bordas arredondadas */
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 90vh;
+            margin-top: 72px;
+            overflow: hidden;
+            cursor: none;
+        }
+
+        .image-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: opacity 0.5s ease;
+        }
+
+        .front-image {
+            background-image: url('01.png');
+            z-index: 1;
+        }
+
+        .back-image {
+            background-image: url('02.png');
+            z-index: 2;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .water-wave {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(108, 203, 32, 0.25) 0%, rgba(212, 175, 55, 0.15) 40%, transparent 70%);
+            pointer-events: none;
+            z-index: 3;
+            transform: translate(-50%, -50%) scale(0);
+        }
+
+        @keyframes waveExpand {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0.7; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+        }
+
+        .water-cursor {
+            position: absolute;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(108, 203, 32, 0.15) 0%, transparent 70%);
+            border: 2.5px solid rgba(108, 203, 32, 0.5);
+            pointer-events: none;
+            z-index: 1000;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+        }
+
+        .cursor-halo {
+            position: absolute;
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, transparent 70%);
+        }
+
+        @media (max-width: 768px) {
+            .hero-section { height: 70vh; margin-top: 60px; }
+            .menu { padding: 12px 20px; }
+            .pulse-button { padding: 10px 20px; font-size: 13px; }
+            .front-image, .back-image {
+                background-size: contain;
+                background-repeat: no-repeat;
+                background-position: center;
+                background-color: #e8edf2;
+            }
+            .front-image { background-image: url('04.png'); }
+            .back-image { background-image: url('05.png'); }
+        }
+
+        /* SEÇÃO SOBRE - Fundo claro */
+        .bio-section {
+            background: #ffffff;
+            padding: 70px 20px;
+        }
+
+        .bio-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .bio-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .bio-name {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #1a5f8a;
+            margin-bottom: 10px;
+        }
+
+        .bio-subtitle {
+            color: #D4AF37;
+            font-size: 1.2rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .bio-divider {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #6CCB20, #D4AF37);
+            margin: 20px auto 0;
+            border-radius: 3px;
+        }
+
+        .bio-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .bio-text p {
+            margin-bottom: 25px;
+            line-height: 1.7;
+            color: #2c3e50;
+            font-size: 1.05rem;
+        }
+
+        .bio-highlight {
+            background: #f0f7ee;
+            border-left: 4px solid #6CCB20;
+            padding: 25px;
+            border-radius: 0 16px 16px 0;
+            margin: 30px 0;
+        }
+
+        .bio-highlight p {
+            font-style: italic;
+            font-size: 1.1rem;
+            color: #1a5f8a;
+            font-weight: 500;
+            margin-bottom: 0;
+        }
+
+        .bio-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #f8fafd;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #6CCB20;
+            box-shadow: 0 10px 25px rgba(108, 203, 32, 0.1);
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #6CCB20;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #4a627a;
+            margin-top: 8px;
+        }
+
+        .school-badge {
+            background: linear-gradient(135deg, #f0f7ee, #ffffff);
+            border-radius: 20px;
+            padding: 22px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            margin-top: 20px;
+        }
+
+        .school-badge span {
+            color: #1a5f8a;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .bio-grid { grid-template-columns: 1fr; gap: 30px; }
+            .bio-name { font-size: 2.2rem; }
+            .bio-section { padding: 50px 20px; }
+        }
+
+        /* FOOTER */
+        .site-footer {
+            background: #1a2a3a;
+            border-top: 3px solid #6CCB20;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo img {
+            height: 32px;
+            filter: brightness(1) drop-shadow(0 2px 5px rgba(108, 203, 32, 0.3));
+        }
+
+        .footer-logo span {
+            font-size: 22px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .footer-description {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: #D4AF37;
+        }
+
+        .social-icon svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        .social-icon:hover {
+            background: #6CCB20;
+            border-color: #6CCB20;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-title {
+            color: #D4AF37;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: #6CCB20;
+            border-radius: 2px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #6CCB20;
+            transform: translateX(5px);
+            display: inline-block;
+        }
+
+        .footer-contact {
+            list-style: none;
+        }
+
+        .footer-contact li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+
+        .footer-contact li svg {
+            width: 18px;
+            height: 18px;
+            color: #6CCB20;
+            fill: currentColor;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 25px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            background: #0f1a24;
+        }
+
+        .footer-bottom p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 13px;
+        }
+
+        .heart {
+            color: #6CCB20;
+            display: inline-block;
+            animation: heartbeat 1.5s ease infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .igor {
+            color: #6CCB20;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .footer-container { grid-template-columns: 1fr; text-align: center; }
+            .footer-logo { justify-content: center; }
+            .footer-social { justify-content: center; }
+            .footer-title::after { left: 50%; transform: translateX(-50%); }
+            .footer-contact li { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="menu">
+        <div class="menu-content">
+            <div class="logo">
+                <div class="logo-image">
+                    <img src="logo.svg" alt="Rogério Ulysses 2026 Logo">
+                </div>
+                <span></span>
+            </div>
+            <div class="menu-buttons">
+                <button class="music-button" id="musicButton"><span id="musicIcon">▶</span></button>
+                <button class="pulse-button" id="supportButton">Apoiar Campanha</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="donation-overlay" id="donationOverlay">
+            <div class="donation-popup">
+                <div class="popup-header">
+                    <h2>Apoie Rogério Ulysses</h2>
+                    <p>Sua contribuição fortalece nossa luta por educação de qualidade no DF</p>
+                </div>
+                <div class="qr-code-container">
+                    <div class="qr-code-placeholder"><span>PIX</span></div>
+                    <p style="color:#4a627a; margin-top: 12px;">Escaneie o QR Code ou copie a chave PIX</p>
+                </div>
+                <div class="pix-key-container">
+                    <span class="pix-key-label">Chave PIX (CNPJ)</span>
+                    <div class="pix-key">
+                        <div class="pix-key-value" id="pixKeyValue">98.765.432/0001-88</div>
+                        <button class="copy-button" id="copyButton">Copiar</button>
+                    </div>
+                </div>
+                <div class="popup-buttons">
+                    <button class="close-button" id="closeDonationButton">Fechar</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="thank-you-message" id="thankYouMessage">
+            <div class="thank-you-icon">🙏✨</div>
+            <h3>Obrigado pelo Apoio!</h3>
+            <p>Sua contribuição fortalece nossa caminhada para representar Brasília na Câmara Distrital.</p>
+            <button class="thank-you-close" id="closeThankYouButton">Continuar</button>
+        </div>
+
+        <div class="hero-section" id="hero-section">
+            <div class="image-layer front-image"></div>
+            <div class="image-layer back-image" id="back-image"></div>
+            <div class="water-cursor" id="water-cursor"></div>
+            <div class="cursor-halo" id="cursor-halo"></div>
+        </div>
+
+        <!-- SEÇÃO BIOGRÁFICA -->
+        <section class="bio-section">
+            <div class="bio-container">
+                <div class="bio-header">
+                    <h1 class="bio-name">Rogério Ulysses</h1>
+                    <p class="bio-subtitle">Professor · Ex-Deputado Distrital · Pré-candidato 2026</p>
+                    <div class="bio-divider"></div>
+                </div>
+
+                <div class="bio-grid">
+                    <div class="bio-text">
+                        <p>Natural de Brasília, <strong>Rogério Ulysses Teles de Mello</strong> é professor da rede pública de ensino do Distrito Federal e ex-deputado distrital, tendo ocupado uma cadeira na Câmara Legislativa do DF entre 2007 e 2011. Sua trajetória é marcada pelo compromisso com a educação e com as comunidades mais vulneráveis do DF, especialmente em São Sebastião, região onde construiu sua base eleitoral e mantém forte atuação social.</p>
+                        
+                        <div class="bio-highlight">
+                            <p>"Eu sou professor. Eu sei o valor de uma escola. E vou lutar para que São Sebastião volte a ter uma escola nova por ano. Porque educação muda destinos."</p>
+                        </div>
+                        
+                        <p>Durante seu mandato como deputado distrital, Rogério Ulysses foi responsável pela construção de <strong>4 escolas em 4 anos</strong> em São Sebastião: Miguel Arcanjo, Dom Bosco, CEI 03 e o Centro Educacional São Francisco (Chicão). Realizações que comprovam sua capacidade de transformar a realidade da população através de trabalho sério e comprometido.</p>
+                        
+                        <p>Em 2022, após longa batalha judicial, a Justiça do Distrito Federal reconheceu sua inocência no âmbito da Operação Caixa de Pandora, absolvendo-o do crime de corrupção passiva por falta de provas. Com seus direitos políticos readquiridos, Rogério Ulysses está determinado a retomar sua carreira política e voltar a representar o povo do Distrito Federal na Câmara Legislativa.</p>
+                    </div>
+
+                    <div>
+                        <div class="bio-stats">
+                            <div class="stat-card">
+                                <span class="stat-number">4</span>
+                                <span class="stat-label">Escolas construídas em 4 anos</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-number">14.932</span>
+                                <span class="stat-label">Votos em 2006</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-number">2007-2011</span>
+                                <span class="stat-label">Mandato como Deputado Distrital</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-number">Professor</span>
+                                <span class="stat-label">Rede Pública do DF</span>
+                            </div>
+                        </div>
+                        
+                        <div class="school-badge">
+                            <span>🏫 + de 14 anos sem construir uma nova escola em São Sebastião</span>
+                            <p style="margin-top: 12px; font-size: 0.9rem; color:#4a627a;">Rogério Ulysses quer mudar essa realidade. Educação é prioridade!</p>
+                        </div>
+                        
+                        <div class="school-badge" style="margin-top: 20px;">
+                            <span>📊 63,7% dos eleitores ainda indecisos</span>
+                            <p style="margin-top: 12px; font-size: 0.9rem; color:#4a627a;">Pesquisas apontam Rogério Ulysses como nome em ascensão no cenário político do DF</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <img src="logo.svg" alt="Rogério Ulysses 2026">
+                    <span></span>
+                </div>
+                <p class="footer-description">
+                    Professor da rede pública do Distrito Federal, ex-deputado distrital e pré-candidato a deputado distrital em 2026. Comprometido com a educação, a justiça social e o desenvolvimento de Brasília.
+                </p>
+                <div class="footer-social">
+                    <a href="#" class="social-icon"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069z"/></svg></a>
+                    <a href="#" class="social-icon"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3 class="footer-title">Links Rápidos</h3>
+                <ul class="footer-links">
+                    <li><a href="#hero-section">Início</a></li>
+                    <li><a href="#" class="show-donation">Apoiar Campanha</a></li>
+                    <li><a href="#">Contato</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3 class="footer-title">Contato</h3>
+                <ul class="footer-contact">
+                    <li><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span>contato@rogerioulysses.com</span></li>
+                    <li><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span>(61) 99999-9999</span></li>
+                    <li><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span>Brasília - DF</span></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="currentYear"></span> Rogério Ulysses 2026. Todos os direitos reservados.</p>
+            <p>Desenvolvido com <span class="heart">❤</span> por <a class="igor" href="https://gaijin-pied.vercel.app/">Gaijin Creative</a></p>
+        </div>
+    </footer>
+
+    <audio id="backgroundMusic" preload="auto" loop><source src="jingle.mp3" type="audio/mpeg"></audio>
+    <audio id="successSound" preload="auto"><source src="https://assets.mixkit.co/sfx/preview/mixkit-correct-answer-tone-2870.mp3" type="audio/mpeg"></audio>
+
+    <script>
+        (function(){
+            // Sistema de Música
+            const musicBtn = document.getElementById('musicButton');
+            const musicIcon = document.getElementById('musicIcon');
+            const bgMusic = document.getElementById('backgroundMusic');
+            let playing = false;
+            musicBtn.addEventListener('click', () => {
+                if(playing) { bgMusic.pause(); playing = false; }
+                else { bgMusic.play().catch(()=>{}); playing = true; }
+                if(playing) { musicBtn.classList.add('playing'); musicIcon.textContent = '⏸'; }
+                else { musicBtn.classList.remove('playing'); musicIcon.textContent = '▶'; }
+            });
+            bgMusic.addEventListener('play', () => { playing = true; musicBtn.classList.add('playing'); musicIcon.textContent = '⏸'; });
+            bgMusic.addEventListener('pause', () => { playing = false; musicBtn.classList.remove('playing'); musicIcon.textContent = '▶'; });
+            bgMusic.play().catch(()=>{});
+            
+            // Doação
+            const support = document.getElementById('supportButton');
+            const overlay = document.getElementById('donationOverlay');
+            const closeDon = document.getElementById('closeDonationButton');
+            const copy = document.getElementById('copyButton');
+            const pixVal = document.getElementById('pixKeyValue');
+            const thank = document.getElementById('thankYouMessage');
+            const closeThank = document.getElementById('closeThankYouButton');
+            const success = document.getElementById('successSound');
+            function showThank() { thank.classList.add('active'); success.play().catch(()=>{}); }
+            closeThank.addEventListener('click', () => thank.classList.remove('active'));
+            support.addEventListener('click', () => { overlay.classList.add('active'); document.body.style.overflow = 'hidden'; });
+            closeDon.addEventListener('click', () => { overlay.classList.remove('active'); document.body.style.overflow = 'auto'; showThank(); });
+            overlay.addEventListener('click', (e) => { if(e.target === overlay) { overlay.classList.remove('active'); document.body.style.overflow = 'auto'; showThank(); } });
+            copy.addEventListener('click', () => {
+                navigator.clipboard.writeText(pixVal.textContent).then(() => {
+                    copy.classList.add('copied');
+                    copy.textContent = '✓ Copiado!';
+                    setTimeout(() => { copy.classList.remove('copied'); copy.textContent = 'Copiar'; }, 2000);
+                });
+            });
+            document.querySelectorAll('.show-donation').forEach(link => {
+                link.addEventListener('click', (e) => { e.preventDefault(); support.click(); });
+            });
+            
+            // Efeito Água Hero
+            const hero = document.getElementById('hero-section');
+            const backImg = document.getElementById('back-image');
+            const wCursor = document.getElementById('water-cursor');
+            const wHalo = document.getElementById('cursor-halo');
+            let mx = 0, my = 0, sx = 0, sy = 0, vel = 0, lx = 0, ly = 0, lt = 0;
+            let act = false, trail = [];
+            function addWave(x, y) {
+                const wave = document.createElement('div');
+                wave.className = 'water-wave';
+                wave.style.left = x + 'px';
+                wave.style.top = y + 'px';
+                wave.style.width = '70px';
+                wave.style.height = '70px';
+                hero.appendChild(wave);
+                wave.style.animation = 'waveExpand 1.3s forwards';
+                setTimeout(() => wave.remove(), 1300);
+            }
+            hero.addEventListener('mousemove', (e) => {
+                const rect = hero.getBoundingClientRect();
+                mx = e.clientX - rect.left;
+                my = e.clientY - rect.top;
+                const now = Date.now();
+                if(lt) { vel = Math.min(Math.hypot(mx - lx, my - ly) / Math.max(1, now - lt) * 0.4, 6); }
+                lx = mx; ly = my; lt = now;
+                if(!act) { act = true; wCursor.style.opacity = '0.4'; wHalo.style.opacity = '0.35'; backImg.style.opacity = '1'; }
+            });
+            hero.addEventListener('mouseenter', (e) => {
+                const rect = hero.getBoundingClientRect();
+                mx = e.clientX - rect.left; my = e.clientY - rect.top;
+                act = true; wCursor.style.opacity = '0.4'; wHalo.style.opacity = '0.35'; backImg.style.opacity = '1';
+            });
+            hero.addEventListener('mouseleave', () => {
+                act = false; wCursor.style.opacity = '0'; wHalo.style.opacity = '0'; backImg.style.opacity = '0';
+                backImg.style.maskImage = 'none'; trail = [];
+            });
+            hero.addEventListener('mousedown', () => addWave(sx, sy));
+            function animate() {
+                if(act) {
+                    sx += (mx - sx) * 0.13;
+                    sy += (my - sy) * 0.13;
+                    wCursor.style.left = sx + 'px'; wCursor.style.top = sy + 'px';
+                    wHalo.style.left = sx + 'px'; wHalo.style.top = sy + 'px';
+                    const scale = 1 + Math.min(vel * 0.08, 0.6);
+                    wCursor.style.transform = `translate(-50%, -50%) scale(${scale})`;
+                    wHalo.style.transform = `translate(-50%, -50%) scale(${1.6 + vel*0.05})`;
+                    trail.unshift({x: sx, y: sy, size: 100 + vel*12, time: Date.now()});
+                    trail = trail.filter(p => Date.now() - p.time < 700);
+                    let masks = [];
+                    trail.forEach(p => masks.push(`radial-gradient(circle ${p.size}px at ${p.x}px ${p.y}px, black 0%, rgba(0,0,0,0.2) 40%, transparent 70%)`));
+                    backImg.style.maskImage = masks.length ? masks.join(',') : 'none';
+                    if(vel > 0.25) addWave(sx, sy);
+                    vel *= 0.9;
+                }
+                requestAnimationFrame(animate);
+            }
+            animate();
+            document.getElementById('currentYear').innerText = new Date().getFullYear();
+        })();
+    </script>
+</body>
+</html>
